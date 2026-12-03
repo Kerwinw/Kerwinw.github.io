@@ -16,9 +16,8 @@ body.homepage-design {
   flex-direction: column;
   min-height: 100vh;
   padding-bottom: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  line-height: 1.68;
 
   .navbar {
     opacity: 1;
@@ -34,8 +33,8 @@ body.homepage-design {
 
       .nav-link {
         padding: 0.35rem 0;
-        font-size: 1.06rem;
-        font-weight: 500;
+        font-size: 0.97rem;
+        font-weight: 550;
       }
 
       a.nav-link {
@@ -44,7 +43,7 @@ body.homepage-design {
 
       .nav-item.active > .nav-link {
         color: var(--global-text-color);
-        font-weight: 700;
+        font-weight: 650;
       }
     }
 
@@ -114,8 +113,11 @@ body.homepage-design {
 
   .homepage-profile-name {
     margin: 0 0 0.25rem;
-    font-size: 1.125rem;
-    font-weight: 700;
+    font-family: var(--site-font-display);
+    font-size: 1.31rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
   }
 
   .homepage-affiliation {
@@ -123,7 +125,7 @@ body.homepage-design {
     margin: 0 0 0.5rem;
     color: var(--global-text-color-light);
     font-size: 0.88rem;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .homepage-social.contact-icons {
@@ -168,23 +170,29 @@ body.homepage-design {
 
   .homepage-header h1 {
     margin: 0 0 0.85rem;
-    font-size: clamp(1.65rem, 4vw, 1.85rem);
-    font-weight: 700;
-    line-height: 1.15;
+    font-size: clamp(2.45rem, 4.25vw, 3.5rem);
+    font-weight: 620;
+    letter-spacing: -0.046em;
+    line-height: 1.04;
   }
 
-  .homepage-intro p:last-child {
-    margin-bottom: 0;
+  .homepage-intro {
+    max-width: 67ch;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .homepage-section {
-    margin-top: 2rem;
+    margin-top: clamp(1.9rem, 3.2vw, 2.4rem);
 
     h2 {
-      margin: 0 0 0.8rem;
-      font-size: clamp(1.35rem, 3.5vw, 1.75rem);
-      font-weight: 700;
-      line-height: 1.3;
+      margin: 0 0 0.72rem;
+      font-size: clamp(1.62rem, 3.5vw, 1.95rem);
+      font-weight: 640;
+      letter-spacing: -0.027em;
+      line-height: 1.18;
       scroll-margin-top: 5.5rem;
 
       a {
@@ -195,9 +203,17 @@ body.homepage-design {
 
   .homepage-research {
     display: grid;
-    gap: 0.35rem;
+    gap: 0.42rem;
     margin: 0;
     padding-inline-start: 1.25rem;
+
+    li::marker {
+      color: var(--global-theme-color);
+    }
+
+    strong {
+      font-weight: 650;
+    }
   }
 
   .homepage-entries {
@@ -230,6 +246,7 @@ body.homepage-design {
 
     time {
       font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
     }
   }
 
@@ -263,7 +280,8 @@ body.homepage-design {
       th {
         padding-right: 1rem;
         color: var(--global-text-color-light);
-        font-weight: 500;
+        font-weight: 550;
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
     }
@@ -278,7 +296,7 @@ body.homepage-design {
       margin-bottom: 0.75rem;
 
       li {
-        margin-bottom: 1.05rem;
+        margin-bottom: 1.15rem;
 
         .row {
           display: block;
@@ -296,8 +314,9 @@ body.homepage-design {
 
         .title {
           color: var(--global-theme-color);
-          font-size: 1.2rem;
-          font-weight: 700;
+          font-size: 1.125rem;
+          font-weight: 650;
+          line-height: 1.42;
         }
 
         .author,

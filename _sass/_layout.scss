@@ -3,24 +3,40 @@
  ******************************************************************************/
 
 @font-face {
-  font-family: "Comic Sans MS";
-  src: url("../fonts/Comic-Sans-MS-Regular-2.ttf") format("truetype");
-  font-weight: normal;
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
   font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: "Comic Sans MS";
-  src: url("../fonts/Comic-Sans-MS-Bold-2.ttf") format("truetype");
-  font-weight: bold;
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
   font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --site-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --site-font-display: "Source Serif 4", Georgia, serif;
 }
 
 body {
   padding-bottom: 70px;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
-  font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+  font-family: var(--site-font-body);
+  font-weight: 400;
 
   h1,
   h2,
@@ -29,6 +45,18 @@ body {
   h5,
   h6 {
     scroll-margin-top: 66px;
+  }
+}
+
+.container[role="main"] {
+  h1,
+  h2 {
+    font-family: var(--site-font-display);
+  }
+
+  .post-title {
+    font-weight: 650;
+    letter-spacing: -0.025em;
   }
 }
 
