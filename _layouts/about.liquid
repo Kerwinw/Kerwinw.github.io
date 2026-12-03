@@ -2,77 +2,60 @@
 layout: default
 ---
 {% if page.homepage_design %}
-  <div class="post homepage">
-    <header class="post-header homepage-header">
-      <p class="homepage-eyebrow">Academic profile</p>
-      <h1 class="post-title">
-        {% if site.title == 'blank' %}
-          <span>{{ site.first_name }}</span> {{ site.middle_name }}
-          {{ site.last_name }}
-        {% else %}
-          {{ site.title }}
+  {%- capture profile_name -%}
+    {%- if site.title == 'blank' -%}
+      {{ site.first_name }} {% if site.middle_name and site.middle_name != blank %}{{ site.middle_name }} {% endif %}{{ site.last_name }}
+    {%- else -%}
+      {{ site.title }}
+    {%- endif -%}
+  {%- endcapture -%}
+  <div class="homepage">
+    {% if page.profile or page.social %}
+      <aside class="homepage-profile" aria-label="Profile">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% assign portrait_alt = profile_name | prepend: 'Portrait of ' %}
+          {% assign portrait_class = 'homepage-portrait' %}
+          {% if page.profile.image_circular %}
+            {% assign portrait_class = portrait_class | append: ' homepage-portrait-circular' %}
+          {% endif %}
+          {%
+            include figure.liquid
+            loading="eager"
+            path=profile_image_path
+            class=portrait_class
+            sizes="(min-width: 768px) 175px, 80px"
+            alt=portrait_alt
+            cache_bust=true
+          %}
         {% endif %}
-      </h1>
-      <p class="desc">{{ page.subtitle }}</p>
-    </header>
-
-    <article>
-      <section class="homepage-hero" aria-label="Introduction">
-        <div class="homepage-hero-copy">
-          <div class="homepage-intro">{{ page.intro | markdownify }}</div>
-          <nav class="homepage-links" aria-label="Homepage sections">
-            <a href="#research">Research</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#publications">Publications</a>
-          </nav>
+        <div class="homepage-profile-details">
+          <p class="homepage-profile-name">{{ profile_name }}</p>
+          {% if page.subtitle %}
+            <p class="homepage-affiliation">{{ page.subtitle }}</p>
+          {% endif %}
+          {% if page.social %}
+            <nav class="homepage-social contact-icons" aria-label="Contact and academic profiles">
+              {% include social.liquid %}
+            </nav>
+          {% endif %}
         </div>
+      </aside>
+    {% endif %}
 
-        {% if page.profile %}
-          <aside class="homepage-profile">
-            {% if page.profile.image %}
-              {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-              {% if page.profile.image_circular %}
-                {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-              {% else %}
-                {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
-              {% endif %}
-              {%
-                include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes="(min-width: 768px) 320px, 80vw" alt="Portrait of Kerwin Wang"
-                cache_bust=true
-              %}
-            {% endif %}
-            {% if page.social %}
-              <div class="homepage-social contact-icons">{% include social.liquid %}</div>
-            {% endif %}
-          </aside>
-        {% endif %}
-      </section>
+    <article class="homepage-content">
+      <header class="homepage-header">
+        <h1>{{ profile_name }}</h1>
+        <div class="homepage-intro">{{ page.intro | markdownify }}</div>
+      </header>
 
-      <div class="homepage-content clearfix">{{ content }}</div>
-
-      {% if page.announcements and page.announcements.enabled %}
-        <section class="homepage-section" aria-labelledby="news">
-          <div class="homepage-section-heading">
-            <p class="homepage-kicker">Updates</p>
-            <h2 id="news">
-              <a href="{{ '/news/' | relative_url }}">News</a>
-            </h2>
-          </div>
-          {% include news.liquid limit=true %}
-        </section>
-      {% endif %}
+      {{ content }}
 
       {% if page.selected_papers %}
-        <section class="homepage-section" aria-labelledby="publications">
-          <div class="homepage-section-heading homepage-section-heading-inline">
-            <div>
-              <p class="homepage-kicker">Selected work</p>
-              <h2 id="publications">Selected publications</h2>
-            </div>
-            <a class="homepage-more-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a>
-          </div>
+        <section class="homepage-section homepage-publications" aria-labelledby="publications">
+          <h2 id="publications">Selected Publications</h2>
           {% include selected_papers.liquid %}
+          <a class="homepage-publications-link" href="{{ '/publications/' | relative_url }}">All publications</a>
         </section>
       {% endif %}
     </article>
